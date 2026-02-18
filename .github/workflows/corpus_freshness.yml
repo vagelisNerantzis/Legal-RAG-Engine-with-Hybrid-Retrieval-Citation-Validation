@@ -1,0 +1,27 @@
+name: Corpus Freshness Check
+
+on:
+  schedule:
+    # Run daily at 07:00 UTC (09:00 Greece time)
+    - cron: "0 7 * * *"
+  workflow_dispatch:     # Allow manual trigger
+
+jobs:
+  freshness-check:
+    name: Check for law updates on e-nomothesia.gr
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install httpx beautifulsoup4 lxml tenacity python-dotenv
+      - name: Check codified dates
+        run: python scripts/check_freshness.py
+        env:
+          # No DB needed for freshness check — compares against stored JSON
+          LAST_KNOWN_VERSIONS_PATH: .corpus_versions.json
+      - name: Update freshness badge data
+        if: always()
+        run: echo "Freshness check complete"

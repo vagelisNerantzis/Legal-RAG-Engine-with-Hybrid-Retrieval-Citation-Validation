@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff black
+      - run: ruff check .
+      - run: black --check .
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install \
+            langchain>=0.3.0 langchain-community langchain-openai \
+            langchain-postgres pgvector "psycopg[binary]" sqlalchemy \
+            fastapi uvicorn pydantic-settings \
+            sentence-transformers rank-bm25 \
+            beautifulsoup4 pdfplumber httpx lxml \
+            python-dotenv joblib tqdm tenacity \
+            pytest pytest-asyncio
+      - name: Run unit tests
+        run: pytest tests/unit/ -v
+        env:
+          DATABASE_URL: "postgresql+psycopg://nomos:nomos_dev@localhost:5432/nomos_ai"
+          LLM_PROVIDER: "openai"
+          OPENAI_API_KEY: "sk-test"

@@ -1,0 +1,1 @@
+"""nomos-ai ingestion package."""

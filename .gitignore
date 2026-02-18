@@ -1,0 +1,56 @@
+# ── Secrets ───────────────────────────────────
+.env
+*.pem
+*.key
+
+# ── Data (raw snapshots and processed files are not committed) ─────────────────
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/evaluation/
+
+# ── Python ────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Conda / venv ─────────────────────────────
+.conda/
+venv/
+.venv/
+env/
+
+# ── Notebooks ────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── VS Code ───────────────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# ── Test / coverage ───────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# ── Ruff ──────────────────────────────────────
+.ruff_cache/
+
+# ── Docker ────────────────────────────────────
+# (docker-compose files are committed)
+
+# ── OS ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Results (generated; not committed) ────────
+results/

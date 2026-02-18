@@ -1,0 +1,70 @@
+version: "3.9"
+
+services:
+
+  # ── PostgreSQL with pgvector ──────────────────────────────────────────────
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: nomos_postgres
+    environment:
+      POSTGRES_USER: nomos
+      POSTGRES_PASSWORD: nomos_dev
+      POSTGRES_DB: nomos_ai
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nomos -d nomos_ai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── FastAPI backend ───────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: nomos_api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://nomos:nomos_dev@postgres:5432/nomos_ai
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+
+  # ── Ingestion worker (one-shot on startup) ────────────────────────────────
+  worker:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: nomos_worker
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://nomos:nomos_dev@postgres:5432/nomos_ai
+    command: python scripts/ingest.py --law KFE
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+
+  # ── Streamlit UI ──────────────────────────────────────────────────────────
+  ui:
+    build:
+      context: .
+      dockerfile: apps/ui/Dockerfile
+    container_name: nomos_ui
+    environment:
+      API_BASE_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

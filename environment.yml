@@ -1,0 +1,49 @@
+name: rag_kfe
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+    # LangChain ecosystem
+    - langchain>=0.3.0
+    - langchain-community>=0.3.0
+    - langchain-openai>=0.2.0
+    - langchain-anthropic>=0.2.0
+    - langchain-postgres>=0.0.9
+    # Vector store
+    - pgvector>=0.3.0
+    - psycopg[binary]>=3.2.0
+    - sqlalchemy>=2.0.0
+    # API
+    - fastapi>=0.115.0
+    - uvicorn[standard]>=0.32.0
+    - pydantic>=2.9.0
+    - pydantic-settings>=2.5.0
+    # UI
+    - streamlit>=1.40.0
+    # Embeddings
+    - sentence-transformers>=3.3.0
+    - torch>=2.4.0
+    # Retrieval
+    - rank-bm25>=0.2.2
+    # Parsing
+    - beautifulsoup4>=4.12.0
+    - pdfplumber>=0.11.0
+    - httpx>=0.28.0
+    - lxml>=5.3.0
+    # Utilities
+    - python-dotenv>=1.0.0
+    - joblib>=1.4.0
+    - tqdm>=4.67.0
+    - tenacity>=9.0.0
+    # Evaluation
+    - ragas>=0.2.0
+    - datasets>=3.1.0
+    # Dev / test
+    - pytest>=8.3.0
+    - pytest-asyncio>=0.24.0
+    - ruff>=0.8.0
+    - black>=24.0.0
+    - ipykernel>=6.29.0

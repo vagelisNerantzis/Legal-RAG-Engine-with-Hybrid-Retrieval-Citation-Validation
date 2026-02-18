@@ -1,0 +1,30 @@
+{"question": "Ποιοι είναι οι φορολογικοί συντελεστές για εισόδημα από μισθωτή εργασία;", "expected_articles": ["15"], "category": "income_tax_rates"}
+{"question": "Τι είναι φορολογητέο εισόδημα σύμφωνα με τον ΚΦΕ;", "expected_articles": ["7"], "category": "definitions"}
+{"question": "Ποιος θεωρείται φορολογικός κάτοικος Ελλάδας;", "expected_articles": ["4"], "category": "definitions"}
+{"question": "Πότε υποχρεούται φυσικό πρόσωπο να υποβάλει φορολογική δήλωση;", "expected_articles": ["67"], "category": "procedural"}
+{"question": "Ποιες δαπάνες εκπίπτουν από το εισόδημα επιχειρηματικής δραστηριότητας;", "expected_articles": ["22", "23"], "category": "deductions"}
+{"question": "Τι προβλέπει ο ΚΦΕ για τον φόρο επί των κερδών νομικών προσώπων;", "expected_articles": ["58"], "category": "income_tax_rates"}
+{"question": "Ποιος είναι ο συντελεστής εισφοράς αλληλεγγύης;", "expected_articles": ["43Α"], "category": "income_tax_rates"}
+{"question": "Τι είναι η αντικειμενική δαπάνη διαβίωσης;", "expected_articles": ["31", "32"], "category": "definitions"}
+{"question": "Πώς φορολογούνται τα εισοδήματα από ενοίκια;", "expected_articles": ["39", "40"], "category": "income_tax_rates"}
+{"question": "Ποιες οι προϋποθέσεις για την αναγνώριση αποσβέσεων παγίων;", "expected_articles": ["24"], "category": "deductions"}
+{"question": "Τι ορίζει ο ΚΦΕ για τα μερίσματα;", "expected_articles": ["36"], "category": "income_tax_rates"}
+{"question": "Πώς ορίζεται η μόνιμη εγκατάσταση;", "expected_articles": ["6"], "category": "definitions"}
+{"question": "Ποιος ο χρόνος κτήσης εισοδήματος από μισθωτή εργασία;", "expected_articles": ["8"], "category": "procedural"}
+{"question": "Τι εκπτώσεις προβλέπονται για ασφαλιστικές εισφορές;", "expected_articles": ["16"], "category": "deductions"}
+{"question": "Ποιο εισόδημα θεωρείται εισόδημα κεφαλαίου;", "expected_articles": ["35"], "category": "definitions"}
+{"question": "Πώς φορολογούνται τα κεφαλαιακά κέρδη από μετοχές;", "expected_articles": ["42", "43"], "category": "income_tax_rates"}
+{"question": "Ποιος ο φορολογικός συντελεστής για νομικά πρόσωπα ΑΕ και ΕΠΕ;", "expected_articles": ["58"], "category": "income_tax_rates"}
+{"question": "Τι προβλέπει ο ΚΦΕ για τη φορολόγηση ελεύθερων επαγγελματιών;", "expected_articles": ["21", "29"], "category": "income_tax_rates"}
+{"question": "Ποιο είναι το αφορολόγητο ποσό εισοδήματος;", "expected_articles": ["15"], "category": "income_tax_rates"}
+{"question": "Πώς υπολογίζεται η προκαταβολή φόρου;", "expected_articles": ["69", "70"], "category": "procedural"}
+{"question": "Τι ισχύει για τη φορολόγηση αγροτικού εισοδήματος;", "expected_articles": ["29"], "category": "income_tax_rates"}
+{"question": "Ποιες δαπάνες ΔΕΝ εκπίπτουν από τα έσοδα επιχείρησης;", "expected_articles": ["23"], "category": "deductions"}
+{"question": "Τι είναι ο τεκμαρτός τρόπος υπολογισμού εισοδήματος;", "expected_articles": ["30", "31", "32"], "category": "definitions"}
+{"question": "Ποιοι φορείς απαλλάσσονται από τον φόρο εισοδήματος;", "expected_articles": ["46"], "category": "definitions"}
+{"question": "Πώς φορολογείται ο τόκος από τραπεζικές καταθέσεις;", "expected_articles": ["37"], "category": "income_tax_rates"}
+{"question": "Ποιος ο συντελεστής παρακράτησης φόρου μισθωτής εργασίας;", "expected_articles": ["15", "60"], "category": "income_tax_rates"}
+{"question": "Τι προβλέπει ο ΚΦΕ για τις δωρεές και χορηγίες;", "expected_articles": ["22"], "category": "deductions"}
+{"question": "Ποιο είναι το αντικείμενο φορολογίας για φυσικά πρόσωπα;", "expected_articles": ["3", "7"], "category": "definitions"}
+{"question": "Πότε η ΑΕ υποβάλλει δήλωση φορολογίας εισοδήματος;", "expected_articles": ["68"], "category": "procedural"}
+{"question": "Τι εκπίπτει από το εισόδημα φυσικών προσώπων για ιατρικές δαπάνες;", "expected_articles": ["16"], "category": "deductions"}
